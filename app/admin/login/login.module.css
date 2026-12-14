@@ -1,0 +1,314 @@
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(120, 120, 120, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 120, 120, 0.045) 1px, transparent 1px);
+  background-size: 85px 85px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* PURPLE HEADER */
+
+.hero {
+  height: 405px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-image: url("/images/education-background.jpg");
+  background-position: center 40%;
+  background-size: cover;
+  border-radius: 0 0 50% 50% / 0 0 20% 20%;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(111, 28, 153, 0.91),
+    rgba(83, 15, 124, 0.94)
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 65px;
+  color: #fff;
+  text-align: center;
+}
+
+.logo {
+  width: 160px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 28px;
+}
+
+.heroContent h1 {
+  margin: 0;
+  font-size: 2.3rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.heroContent p {
+  margin-top: 12px;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* LOGIN SECTION */
+
+.loginArea {
+  position: relative;
+  width: 100%;
+  margin-top: -79px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 5;
+}
+
+/* LOGIN CARD */
+
+.loginCard {
+  width: 568px;
+  min-height: 473px;
+  padding: 34px 65px 40px;
+  position: relative;
+  z-index: 3;
+  background: #fff;
+  border-radius: 5px;
+  box-shadow: 0 12px 25px rgba(105, 43, 145, 0.17);
+}
+
+.loginCard h2 {
+  margin: 0;
+  color: #101010;
+  font-size: 2.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 20px 0 42px;
+  color: #888;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.formWrapper {
+  width: 100%;
+}
+
+/* LOGIN FORM ELEMENTS */
+
+.formWrapper form {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.formWrapper label {
+  display: block;
+  margin-bottom: 8px;
+  color: #171717;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.formWrapper input:not([type="checkbox"]) {
+  width: 100%;
+  height: 41px;
+  padding: 0 36px;
+  border: 1px solid #d1d1d1;
+  border-radius: 5px;
+  background: #fff;
+  color: #222;
+  font-size: 0.85rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.formWrapper input:not([type="checkbox"]):focus {
+  border-color: #7618a7;
+  box-shadow: 0 0 0 2px rgba(118, 24, 167, 0.08);
+}
+
+.formWrapper input::placeholder {
+  color: #c3c3c3;
+}
+
+.formWrapper input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  accent-color: #7618a7;
+}
+
+.formWrapper button[type="submit"] {
+  width: 100%;
+  height: 44px;
+  margin-top: 30px;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(100deg, #7612a7, #56008c);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 rgba(118, 24, 167, 0.12);
+  transition: 0.2s ease;
+}
+
+.formWrapper button[type="submit"]:hover {
+  background: #4f007e;
+}
+
+.formWrapper button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* REMEMBER ME AND FORGOT PASSWORD */
+
+.formWrapper .formOptions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -12px;
+}
+
+.formWrapper .rememberMe {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.formWrapper a {
+  color: #65128e;
+  text-decoration: none;
+  font-size: 0.75rem;
+}
+
+.formWrapper a:hover {
+  text-decoration: underline;
+}
+
+/* STUDENT CHARACTER */
+
+.character {
+  position: absolute;
+  z-index: 4;
+  left: calc(50% + 225px);
+  top: 132px;
+  width: 190px;
+  height: 470px;
+  pointer-events: none;
+}
+
+.characterImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* FOOTER */
+
+.footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 35px;
+  padding: 15px;
+  color: #999;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .loginCard {
+    width: 530px;
+  }
+
+  .character {
+    left: calc(50% + 200px);
+    width: 150px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .hero {
+    height: 330px;
+    border-radius: 0 0 50% 10%;
+  }
+
+  .heroContent {
+    padding-top: 35px;
+  }
+
+  .logo {
+    width: 120px;
+    height: 80px;
+    margin-bottom: 20px;
+  }
+
+  .heroContent h1 {
+    font-size: 1.8rem;
+  }
+
+  .loginArea {
+    margin-top: -45px;
+    padding: 0 18px;
+  }
+
+  .loginCard {
+    width: 100%;
+    max-width: 480px;
+    min-height: auto;
+    padding: 30px 25px 35px;
+  }
+
+  .loginCard h2 {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    margin-bottom: 32px;
+  }
+
+  .character {
+    display: none;
+  }
+
+  .footer {
+    margin-top: 25px;
+  }
+}
+
+@media (max-width: 420px) {
+  .loginCard {
+    padding: 28px 18px;
+  }
+
+  .heroContent h1 {
+    font-size: 1.5rem;
+  }
+
+  .formWrapper form {
+    gap: 18px;
+  }
+}

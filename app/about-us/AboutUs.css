@@ -1,0 +1,190 @@
+
+.about_us_area {
+    padding: 50px 0;
+}
+
+.about_us_area .container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.abou_image_content {
+    background-image: url("/images/about-banner.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 250px;
+    min-height: 300px;
+}
+
+.abtus-widget-container {
+    padding: 12px 58px 8px 38px;
+    background-color: #000000;
+    color: #ffffff;
+    width: 70%;
+    position: relative;
+    bottom: 83px;
+    left: 200px;
+}
+
+.abtus-widget-container p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0;
+    color: #ffffff;
+}
+
+/* Counter */
+.about_us_area .jmm-counter.default .jmm-icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.about_us_area .jmm-counter.default .jmm-subtitle {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.about_us_area .jmm-counter.default .jm-count {
+    font-family: "Inter", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 1.25em;
+    margin-bottom: 12px;
+}
+
+.about_us_area .jmm-item {
+    background-color: #ffffff;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+    margin-right: 10px;
+}
+
+.about_us_area .jmm-counter.default .jmm-mod-row.row-4 > div {
+    width: 24%;
+}
+
+.about_us_area .jmm-item:hover {
+    box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
+}
+
+.about_us_area .desc-content a {
+    color: #666666;
+}
+
+.about_us_area .contact-element-populated:hover {
+    border-style: solid;
+    border-width: 0px 0px 4px 0px;
+    border-color: #0352E6;
+}
+
+.about_us_area .thim-widget-icon-box {
+    position: relative;
+}
+
+.about_us_area .thim-widget-icon-box .wrapper-box-icon {
+    position: relative;
+    z-index: 9;
+}
+
+.about_us_area .iconbox-top .boxes-icon {
+    margin-bottom: 15px;
+}
+
+.about_us_area .boxes-icon {
+    font-size: 60px;
+    line-height: 60px;
+    border-style: none;
+    color: #0352E6;
+}
+
+.about_us_area .sc-heading .heading__primary {
+    font-family: "Inter", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 1.25em;
+}
+
+.about_us_area .sc-heading .heading__primary a {
+    color: #000000;
+}
+
+.University_area {
+    padding: 75px 0;
+    background-color: #F2F2F2;
+}
+
+.Partnership_area {
+    padding: 75px 0;
+}
+
+.sc_heading .sub-heading {
+    color: #999;
+    font-size: 16px;
+}
+.sc_heading h2{
+        font-size: 30px;
+}
+.University_area .sc_heading .title,
+.Partnership_area .sc_heading .title {
+    margin-bottom: 25px;
+}
+
+.University_area .smicon-read,
+.Partnership_area .smicon-read {
+    font-size: 17px;
+    font-weight: 600;
+    text-transform: capitalize;
+    line-height: 3.5em;
+    color: #000000;
+}
+
+.University_area .smicon-read:hover,
+.Partnership_area .smicon-read:hover {
+    color: #f03646;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .abou_image_content {
+        padding: 180px;
+        min-height: 250px;
+    }
+
+    .abtus-widget-container {
+        width: 85%;
+        left: 8%;
+        padding: 25px;
+    }
+}
+
+@media (max-width: 767px) {
+    .about_us_area {
+        padding: 30px 0;
+    }
+
+    .abou_image_content {
+        padding: 100px 0;
+        min-height: 200px;
+    }
+
+    .abtus-widget-container {
+        width: 95%;
+        left: 2.5%;
+        bottom: 30px;
+        padding: 20px;
+    }
+
+    .abtus-widget-container p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .University_area,
+    .Partnership_area {
+        padding: 40px 0;
+    }
+}

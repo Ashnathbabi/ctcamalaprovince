@@ -1,0 +1,75 @@
+
+.about_congregation_main {
+    padding: 60px 0;
+}
+
+.about_congregation_main .container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.about_congregation_main .row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+
+.about_congregation_main .col-md-4 {
+    width: 33.333333%;
+    padding: 0 15px;
+}
+
+.about_congregation_main .col-md-8 {
+    width: 66.666667%;
+    padding: 0 15px;
+}
+
+.about_congregation_main img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.about_congregation_main .sc_heading .title {
+    font-size: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.about_congregation_main .sub-heading p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #666;
+    text-align: justify;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 767px) {
+    .about_congregation_main {
+        padding: 35px 0;
+    }
+
+    .about_congregation_main .col-md-4,
+    .about_congregation_main .col-md-8 {
+        width: 100%;
+    }
+
+    .about_congregation_main .col-md-4 {
+        margin-bottom: 25px;
+    }
+
+    .about_congregation_main .sc_heading .title {
+        font-size: 24px;
+    }
+
+    .about_congregation_main .sub-heading p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+}

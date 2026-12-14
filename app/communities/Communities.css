@@ -1,0 +1,204 @@
+
+/* Main section */
+.Institution_main {
+  padding-bottom: 100px;
+}
+
+/* Communities grid */
+.communities_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 30px;
+  row-gap: 50px;
+}
+
+/* Community card */
+.community_card {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #5b6b6f;
+  box-shadow: 0 0 25px 25px rgba(220, 220, 209, 0.11);
+}
+
+/* Image */
+.community_image {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 350px;
+}
+
+.community_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* Image hover overlay */
+.community_overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(6, 46, 54, 0.7);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.community_plus {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 35px;
+  font-weight: 300;
+  transition: transform 0.5s ease;
+}
+
+.community_card:hover .community_overlay {
+  opacity: 1;
+}
+
+.community_card:hover .community_img {
+  transform: scale(1.1);
+}
+
+.community_card:hover .community_plus {
+  transform: rotate(180deg);
+}
+
+/* Information container */
+.nazareth_post_info_container {
+  position: relative;
+  z-index: 6;
+  background-color: #ffffff;
+  transition: transform 0.8s ease;
+}
+
+/* Date */
+.post_meta {
+  display: block;
+  text-align: center;
+  padding: 15px 0 0;
+}
+
+.post_meta_item.post_date {
+  color: #f26837;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* Header */
+.post_header {
+  padding: 25px 25px 20px;
+  background-color: #ffffff;
+  transition: padding 0.3s ease;
+}
+
+.post_title {
+  padding-top: 5px;
+  margin: 0;
+  color: #062e36;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Content */
+.post_content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 20px 25px 30px;
+  background-color: #ffffff;
+  text-align: center;
+  transition: opacity 0.5s ease;
+}
+
+.post_content p {
+  margin: 0 0 8px;
+  color: #5b6b6f;
+  font-size: 16px;
+  line-height: 1.625;
+}
+
+/* Card hover animation */
+.community_card:hover .nazareth_post_info_container {
+  transform: translateY(-12rem);
+}
+
+/* Responsive design */
+@media (max-width: 991px) {
+  .communities_grid {
+    column-gap: 20px;
+    row-gap: 35px;
+  }
+
+  .community_image {
+    height: 280px;
+  }
+
+  .post_header {
+    padding: 20px 15px;
+  }
+
+  .post_title {
+    font-size: 18px;
+  }
+
+  .post_content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .Institution_main {
+    padding-bottom: 60px;
+  }
+
+  .communities_grid {
+    grid-template-columns: 1fr;
+    row-gap: 30px;
+  }
+
+  .community_image {
+    height: 300px;
+  }
+
+  .post_title {
+    font-size: 19px;
+  }
+
+  .post_content p {
+    font-size: 15px;
+  }
+
+  .community_card:hover .nazareth_post_info_container {
+    transform: translateY(-10rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .community_image {
+    height: 240px;
+  }
+
+  .post_header {
+    padding: 18px 12px;
+  }
+
+  .post_content {
+    padding: 12px;
+  }
+}

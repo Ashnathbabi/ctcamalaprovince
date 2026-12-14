@@ -1,0 +1,254 @@
+
+/* Main Contact Area */
+.contact_area,
+.contact_form {
+  padding: 50px 0;
+}
+
+.contact_page .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Contact Information Grid */
+.contact_info_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Contact Cards */
+.contact-element-populated,
+.contact-element-populated-2,
+.contact-element-populated-3 {
+  padding: 44px;
+  background-color: #ffffff;
+  border-radius: 6px;
+  border-style: solid;
+  border-width: 0 0 4px 0;
+  border-color: transparent;
+  box-shadow: 0 0 10px -5px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+/* Card Hover Colors */
+.contact-element-populated:hover {
+  border-color: #0352e6;
+}
+
+.contact-element-populated-2:hover {
+  border-color: #5ebb3e;
+}
+
+.contact-element-populated-3:hover {
+  border-color: #ffb606;
+}
+
+/* Icon Box */
+.thim-widget-icon-box {
+  position: relative;
+}
+
+.wrapper-box-icon {
+  position: relative;
+  z-index: 9;
+}
+
+.iconbox-top .boxes-icon {
+  margin-bottom: 15px;
+}
+
+.boxes-icon {
+  font-size: 60px;
+  height: 60px;
+  line-height: 60px;
+  color: #0352e6;
+  transition: all 0.3s ease;
+}
+
+.contact-element-populated-2 .boxes-icon {
+  color: #5ebb3e;
+}
+
+.contact-element-populated-3 .boxes-icon {
+  color: #ffb606;
+}
+
+/* Heading */
+.contact_area .sc-heading .heading__primary {
+  font-size: 1.4em;
+  font-weight: 600;
+  color: #666666;
+  margin-bottom: 15px;
+}
+
+/* Description */
+.desc-content {
+  color: #666666;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.desc-content p {
+  margin: 0 0 8px;
+}
+
+.desc-content a {
+  color: #666666;
+  text-decoration: none;
+}
+
+.desc-content a:hover {
+  color: #0352e6;
+}
+
+/* Contact Form */
+.contact_form {
+  padding: 50px 0;
+}
+
+.contact_form_row {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.contact_form_heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.contact_form .title {
+  margin: 0;
+  font-size: 30px;
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  color: #000000;
+  line-height: 1.4;
+}
+
+/* Form Fields */
+.contact-form .form-group {
+  margin-bottom: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 18px 15px;
+  border: 1px solid #eeeeee;
+  border-radius: 6px;
+  background: #f8f8f8;
+  color: #333333;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #0352e6;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #888888;
+}
+
+/* Submit Button */
+.form-submit {
+  text-align: center;
+}
+
+.contact-submit-btn {
+  padding: 13px 35px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  background-color: #f03646;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-submit-btn:hover {
+  color: #ffffff;
+  background-color: #d92335;
+}
+
+/* Map */
+.map_area {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.map_area iframe {
+  display: block;
+  width: 100%;
+  height: 400px;
+  border: 0;
+}
+
+/* Tablet */
+@media screen and (max-width: 991px) {
+  .contact_info_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-element-populated,
+  .contact-element-populated-2,
+  .contact-element-populated-3 {
+    padding: 35px 25px;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 767px) {
+  .contact_area,
+  .contact_form {
+    padding: 35px 0;
+  }
+
+  .contact_info_grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .contact-element-populated,
+  .contact-element-populated-2,
+  .contact-element-populated-3 {
+    padding: 35px 25px;
+  }
+
+  .contact_form .title {
+    font-size: 23px;
+  }
+
+  .map_area iframe {
+    height: 300px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .contact_form .title {
+    font-size: 20px;
+  }
+
+  .boxes-icon {
+    font-size: 50px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 15px;
+  }
+}
