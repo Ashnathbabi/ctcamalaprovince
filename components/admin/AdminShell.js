@@ -13,7 +13,6 @@ const STORAGE_KEY = "admin-sidebar-collapsed";
 const sidebarListeners = new Set();
 let sidebarCollapsed = false;
 let sidebarLoaded = false;
-const siteName = siteConfig.name || "Website";
 
 function readSidebarCollapsed() {
   if (!sidebarLoaded) {
@@ -50,7 +49,7 @@ function initials(name) {
   return letters.join("") || "A";
 }
 
-export function AdminShell({ user, children }) {
+export function AdminShell({ user, children, siteName = "Website" }) {
   const pathname = usePathname();
   const collapsed = useSyncExternalStore(subscribeSidebar, readSidebarCollapsed, () => false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -129,9 +128,11 @@ export function AdminShell({ user, children }) {
       />
       <aside className={styles.sidebar} aria-label="Admin">
         <Link className={styles.brand} href="/admin">
-          <span className={styles.mark}>{siteName.slice(0, 1).toUpperCase()}</span>
-          <span className={styles.brandText}>{siteName}</span>
-        </Link>
+        <span className={styles.mark}>
+          {siteName.slice(0, 1).toUpperCase()}
+        </span>
+        <span className={styles.brandText}>{siteName}</span>
+      </Link>
         <nav className={styles.nav} aria-label="Admin sections">
           {adminNavigation.map((item) => {
             const active = isCurrent(pathname, item);

@@ -59,7 +59,7 @@ export default async function LoginPage({ searchParams }) {
       </section>
 
       <footer className={styles.footer}>
-        © {new Date().getFullYear()} {institutionName}. All rights reserved.
+        © {new Date().getFullYear()} Bonifon . All rights reserved.
       </footer>
     </main>
   );

@@ -27,11 +27,7 @@
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    110deg,
-    rgba(111, 28, 153, 0.91),
-    rgba(83, 15, 124, 0.94)
-  );
+  background: linear-gradient(110deg, #132171, #132171);
 }
 
 .heroContent {
@@ -63,6 +59,7 @@
   margin-top: 12px;
   font-size: 1rem;
   opacity: 0.9;
+  color:#fff;
 }
 
 /* LOGIN SECTION */
@@ -139,7 +136,7 @@
 }
 
 .formWrapper input:not([type="checkbox"]):focus {
-  border-color: #7618a7;
+  border-color: #132171;
   box-shadow: 0 0 0 2px rgba(118, 24, 167, 0.08);
 }
 
@@ -150,7 +147,7 @@
 .formWrapper input[type="checkbox"] {
   width: 13px;
   height: 13px;
-  accent-color: #7618a7;
+  accent-color: #132171;
 }
 
 .formWrapper button[type="submit"] {
@@ -159,17 +156,17 @@
   margin-top: 30px;
   border: none;
   border-radius: 5px;
-  background: linear-gradient(100deg, #7612a7, #56008c);
+  background: linear-gradient(100deg, #132171, #132171);
   color: #fff;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 4px 4px 0 rgba(118, 24, 167, 0.12);
+  box-shadow: 4px 4px 0 rgba(19, 33, 113, 0.12);
   transition: 0.2s ease;
 }
 
 .formWrapper button[type="submit"]:hover {
-  background: #4f007e;
+  background: #132171;
 }
 
 .formWrapper button:disabled {
@@ -195,7 +192,7 @@
 }
 
 .formWrapper a {
-  color: #65128e;
+  color: #132171;
   text-decoration: none;
   font-size: 0.75rem;
 }
