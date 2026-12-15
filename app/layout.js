@@ -1,6 +1,7 @@
 import { Poppins } from "next/font/google";
 import { Lora } from "next/font/google";
 import { Lato } from "next/font/google";
+import FooterWrapper from "./components/FooterWrapper";
 import {
   FaFacebookF,
   FaYoutube,
@@ -15,6 +16,7 @@ import Link from "next/link";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import { siteConfig } from "@/lib/config/site";
+import { getFooter } from "@/lib/cms/records";
 // import Header from "@/components/Header";
 
 
@@ -38,28 +40,40 @@ const lato = Lato({
   variable: "--font-lato",
   display: "swap",
 });
-const quickLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Administrator", href: "/administrator" },
-  { name: "Gallery", href: "/gallery" },
-  { name: "Contact Us", href: "/contact" },
-];
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: {
     default: siteConfig.name,
     template: `%s · ${siteConfig.name}`,
   },
   description: `${siteConfig.name} website`,
+  icons: {
+    icon: "/images/favicon.ico",
+    shortcut: "/images/favicon.ico",
+    apple: "/images/favicon.ico",
+  },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const footer = await getFooter();
+  const footerLinks = footer.links?.length
+    ? footer.links
+    : [
+        { label: "Home", href: "/" },
+        { label: "About", href: "/about-us" },
+        { label: "Administrator", href: "/administrator" },
+        { label: "Gallery", href: "/gallery" },
+        { label: "Contact Us", href: "/contact-us" },
+      ];
+
   return (
     <html lang="en" className={`${poppins.variable} ${lora.variable} ${lato.variable}`} data-scroll-behavior="smooth">
       <body>
         {/* <Header /> */}
         {children}
-        <footer className="main-footer">
+        <FooterWrapper>
+            <footer className="main-footer">
           {/* Footer Main Section */}
           <div className="foot_wrapper-1">
             <div className="container">
@@ -69,17 +83,11 @@ export default function RootLayout({ children }) {
                 <div className="footer-column">
                   <div className="header-info-swapper">
                     <div className="sc_heading">
-                      <h4 className="title">About Province</h4>
+                      <h4 className="title">{footer.aboutTitle || "About Province"}</h4>
                     </div>
 
                     <div className="textwidget">
-                      <p>
-                        The first Formation House was established in 1991, and
-                        in 1996, the Provincialate was relocated from Thuckalay
-                        to Samayapuram, Trichy. By 2013, Amala Province had
-                        grown significantly, leading to the formation of
-                        Vimala Region on January 16, 2013, with 16 convents.
-                      </p>
+                      <p>{footer.aboutBody}</p>
                     </div>
                   </div>
 
@@ -87,7 +95,7 @@ export default function RootLayout({ children }) {
                     <ul className="thim-social-media">
                       <li>
                         <a
-                          href="https://www.facebook.com/"
+                          href={footer.facebookUrl || "https://www.facebook.com/"}
                           target="_blank"
                           rel="nofollow noopener noreferrer"
                           aria-label="Facebook"
@@ -98,7 +106,7 @@ export default function RootLayout({ children }) {
 
                       <li>
                         <a
-                          href="https://twitter.com/"
+                          href={footer.twitterUrl || "https://twitter.com/"}
                           target="_blank"
                           rel="nofollow noopener noreferrer"
                           aria-label="Twitter"
@@ -109,7 +117,7 @@ export default function RootLayout({ children }) {
 
                       <li>
                         <a
-                          href="https://www.youtube.com/"
+                          href={footer.youtubeUrl || "https://www.youtube.com/"}
                           target="_blank"
                           rel="nofollow noopener noreferrer"
                           aria-label="YouTube"
@@ -120,7 +128,7 @@ export default function RootLayout({ children }) {
 
                       <li>
                         <a
-                          href="https://www.instagram.com/"
+                          href={footer.instagramUrl || "https://www.instagram.com/"}
                           target="_blank"
                           rel="nofollow noopener noreferrer"
                           aria-label="Instagram"
@@ -140,10 +148,10 @@ export default function RootLayout({ children }) {
 
                   <div className="header-info-swapper">
                     <ul className="thim-header-info">
-                      {quickLinks.map((link, index) => (
-                        <li key={index}>
+                      {footerLinks.map((link) => (
+                        <li key={`${link.href}-${link.label}`}>
                           <Link href={link.href}>
-                            {link.name}
+                            {link.label}
                           </Link>
                         </li>
                       ))}
@@ -161,9 +169,9 @@ export default function RootLayout({ children }) {
                     <ul className="thim-header-info">
 
                       <li>
-                        <a href="tel:04312670563">
+                        <a href={`tel:${String(footer.phone || "").replace(/[^\d+]/g, "")}`}>
                           <FaPhone />
-                          <span>0431-2670563, 8525043523</span>
+                          <span>{footer.phone}</span>
                         </a>
                       </li>
 
@@ -171,17 +179,20 @@ export default function RootLayout({ children }) {
                         <div className="footer-contact-item">
                           <FaLocationDot />
                           <span>
-                            Amalgam, Pallividaipallam, Samayapuram - 621112,
-                            <br />
-                            Trichy District.
+                            {String(footer.address || "").split("\n").map((line, index) => (
+                              <span key={`${line}-${index}`}>
+                                {index > 0 ? <br /> : null}
+                                {line}
+                              </span>
+                            ))}
                           </span>
                         </div>
                       </li>
 
                       <li>
-                        <a href="mailto:ctcamalaprovince@gmail.com">
+                        <a href={`mailto:${footer.email}`}>
                           <FaEnvelope />
-                          <span>ctcamalaprovince@gmail.com</span>
+                          <span>{footer.email}</span>
                         </a>
                       </li>
 
@@ -198,7 +209,7 @@ export default function RootLayout({ children }) {
             <div className="container">
               <div className="footer-bottom-row">
                 <p className="foot_p">
-                  © 2026 PRIVATE POLICY || Powered By{" "}
+                  {footer.copyright || "© 2026 PRIVATE POLICY || Powered By"}{" "}
                   <a
                     href="https://www.bonifontechnologies.com"
                     target="_blank"
@@ -211,6 +222,8 @@ export default function RootLayout({ children }) {
             </div>
           </div>
         </footer>
+        </FooterWrapper>
+        
       </body>
     </html>
   );

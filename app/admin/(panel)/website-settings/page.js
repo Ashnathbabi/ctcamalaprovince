@@ -1,12 +1,5 @@
-import { ModulePlaceholder } from "@/components/admin/ModulePlaceholder";
-import { adminNavigation } from "@/lib/config/navigation";
-
-const moduleItem = adminNavigation.find((item) => item.href === "/admin/website-settings");
-
-export const metadata = {
-  title: "Website Settings",
-};
+import { redirect } from "next/navigation";
 
 export default function WebsiteSettingsPage() {
-  return <ModulePlaceholder title={moduleItem.label} description={moduleItem.description} />;
+  redirect("/admin/settings");
 }

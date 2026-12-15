@@ -1,49 +1,85 @@
-import {
-  FaMapMarkedAlt,
-  FaAddressBook,
-  FaClock,
-} from "react-icons/fa";
+import { FaAddressBook, FaClock, FaMapMarkedAlt } from "react-icons/fa";
 import InnerPageLayout from "../components/InnerPageLayout";
-
-
+import { getContact } from "@/lib/cms/records";
+import { safeMapUrl } from "@/lib/cms/text";
 import "./ContactUs.css";
 
-export default function ContactUs() {
+export const dynamic = "force-dynamic";
+
+export default async function ContactUs({ searchParams }) {
+  const query = await searchParams;
+  const contact = await getContact();
+  const mapUrl = safeMapUrl(contact.mapEmbedUrl);
+  const sent = query?.sent === "1";
+  const failed = query?.error === "1" || query?.error === "limit";
+
   return (
     <InnerPageLayout
-                  title="Contact US"
-                  backgroundImage="/images/breadcrumb/about-bg.jpg"
-                >
-    <div className="contact_page">
-
-      {/* Contact Information */}
-      <section className="contact_area">
-        <div className="container">
-          <div className="contact_info_grid">
-
-            {/* Address */}
-            <div className="contact-element-populated">
-              <div className="thim-widget-icon-box">
-                <div className="wrapper-box-icon text-center">
-                  <div className="smicon-box iconbox-top">
-                    <div className="boxes-icon">
-                      <span className="inner-icon">
-                        <FaMapMarkedAlt />
-                      </span>
-                    </div>
-
-                    <div className="content-inner">
-                      <div className="sc-heading">
-                        <p className="heading__primary">
-                          Provincial House Address
-                        </p>
+      title={contact.pageTitle || "Contact US"}
+      backgroundImage={contact.bannerImage || "/images/breadcrumb/about-bg.jpg"}
+    >
+      <div className="contact_page">
+        <section className="contact_area">
+          <div className="container">
+            <div className="contact_info_grid">
+              <div className="contact-element-populated">
+                <div className="thim-widget-icon-box">
+                  <div className="wrapper-box-icon text-center">
+                    <div className="smicon-box iconbox-top">
+                      <div className="boxes-icon"><span className="inner-icon"><FaMapMarkedAlt /></span></div>
+                      <div className="content-inner">
+                        <div className="sc-heading"><p className="heading__primary">{contact.addressLabel}</p></div>
+                        <div className="desc-icon-box"><div className="desc-content">{contact.address}</div></div>
                       </div>
-
-                      <div className="desc-icon-box">
-                        <div className="desc-content">
-                          Provincial Superior, CTC Provincialate,
-                          Amalagam, Pallividaipallam, Samayapuram -
-                          621112, Trichy District.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="contact-element-populated-2">
+                <div className="thim-widget-icon-box">
+                  <div className="wrapper-box-icon text-center">
+                    <div className="smicon-box iconbox-top">
+                      <div className="boxes-icon"><span className="inner-icon"><FaAddressBook /></span></div>
+                      <div className="content-inner">
+                        <div className="sc-heading"><p className="heading__primary">{contact.contactLabel}</p></div>
+                        <div className="desc-icon-box">
+                          <div className="desc-content">
+                            {contact.phones?.length ? (
+                              <p>
+                                Mobile:{" "}
+                                {contact.phones.map((phone, index) => (
+                                  <span key={phone.id || phone.number}>
+                                    {index > 0 ? ", " : null}
+                                    <a href={`tel:${phone.number.replace(/[^\d+]/g, "")}`}>{phone.number}</a>
+                                  </span>
+                                ))}
+                              </p>
+                            ) : null}
+                            {contact.emails?.map((email) => (
+                              <p key={email.id || email.address}>
+                                {email.label}: <a href={`mailto:${email.address}`}>{email.address}</a>
+                              </p>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="contact-element-populated-3">
+                <div className="thim-widget-icon-box">
+                  <div className="wrapper-box-icon text-center">
+                    <div className="smicon-box iconbox-top">
+                      <div className="boxes-icon"><span className="inner-icon"><FaClock /></span></div>
+                      <div className="content-inner">
+                        <div className="sc-heading"><p className="heading__primary">{contact.hoursLabel}</p></div>
+                        <div className="desc-icon-box">
+                          <div className="desc-content">
+                            {contact.hours?.map((hour) => (
+                              <p key={hour.id || hour.label}>{hour.label}: {hour.value}</p>
+                            ))}
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -51,169 +87,37 @@ export default function ContactUs() {
                 </div>
               </div>
             </div>
-
-            {/* Contact Information */}
-            <div className="contact-element-populated-2">
-              <div className="thim-widget-icon-box">
-                <div className="wrapper-box-icon text-center">
-                  <div className="smicon-box iconbox-top">
-                    <div className="boxes-icon">
-                      <span className="inner-icon">
-                        <FaAddressBook />
-                      </span>
-                    </div>
-
-                    <div className="content-inner">
-                      <div className="sc-heading">
-                        <p className="heading__primary">
-                          Contact Info
-                        </p>
-                      </div>
-
-                      <div className="desc-icon-box">
-                        <div className="desc-content">
-                          <p>
-                            Mobile:{" "}
-                            <a href="tel:04312670563">0431-2670563</a>,
-                            {" "}
-                            <a href="tel:8525043523">8525043523</a>
-                          </p>
-
-                          <p>
-                            Mail:{" "}
-                            <a href="mailto:ctcamalaprovince@gmail.com">
-                              ctcamalaprovince@gmail.com
-                            </a>
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Working Hours */}
-            <div className="contact-element-populated-3">
-              <div className="thim-widget-icon-box">
-                <div className="wrapper-box-icon text-center">
-                  <div className="smicon-box iconbox-top">
-                    <div className="boxes-icon">
-                      <span className="inner-icon">
-                        <FaClock />
-                      </span>
-                    </div>
-
-                    <div className="content-inner">
-                      <div className="sc-heading">
-                        <p className="heading__primary">
-                          Work Timer
-                        </p>
-                      </div>
-
-                      <div className="desc-icon-box">
-                        <div className="desc-content">
-                          <p>Monday - Friday: 09:00 - 20:00</p>
-                          <p>Sunday & Saturday: 10:30 - 22:0</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
           </div>
-        </div>
-      </section>
-
-      {/* Contact Form */}
-      <section className="contact_form">
-        <div className="container">
-          <div className="contact_form_row">
-
-            <div className="contact_form_heading">
-              <h3 className="title">
-                Fill the form below so we can get to know you
-                and your needs better.
-              </h3>
+        </section>
+        <section className="contact_form">
+          <div className="container">
+            <div className="contact_form_row">
+              <div className="contact_form_heading">
+                <h3 className="title">{contact.formHeading}</h3>
+              </div>
+              {sent ? <p role="status">Your message has been sent.</p> : null}
+              {failed ? <p role="alert">{query?.error === "limit" ? "Please wait a few minutes before sending another message." : "The message could not be sent. Check the form and try again."}</p> : null}
+              <form action="/api/contact" method="POST" className="contact-form">
+                <div className="form-group"><input type="text" name="name" placeholder="Name" required maxLength={160} /></div>
+                <div className="form-group"><input type="email" name="email" placeholder="Email" required maxLength={200} /></div>
+                <div className="form-group"><input type="tel" name="phone" placeholder="Phone" required maxLength={40} /></div>
+                <div className="form-group"><input type="text" name="subject" placeholder="Subject" required maxLength={200} /></div>
+                <div className="form-group">
+                  <textarea name="message" rows="8" placeholder="Please include as much detail as possible." required maxLength={4000} />
+                </div>
+                <div className="form-submit">
+                  <button type="submit" className="contact-submit-btn">Send</button>
+                </div>
+              </form>
             </div>
-
-            <form
-              action="/api/contact"
-              method="POST"
-              className="contact-form"
-            >
-              <div className="form-group">
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Name"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Email"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <input
-                  type="tel"
-                  name="phone"
-                  placeholder="Phone"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <input
-                  type="text"
-                  name="subject"
-                  placeholder="Subject"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <textarea
-                  name="message"
-                  rows="8"
-                  placeholder="Please include as much detail as possible."
-                  required
-                />
-              </div>
-
-              <div className="form-submit">
-                <button type="submit" className="contact-submit-btn">
-                  Send
-                </button>
-              </div>
-            </form>
-
           </div>
-        </div>
-      </section>
-
-      {/* Google Map */}
-      <section className="map_area">
-        <iframe
-          title="CTC Provincialate Location"
-          src="https://www.google.com/maps?q=latitude%2Clongitude&z=14&t=m&output=embed"
-          width="100%"
-          height="400"
-          style={{ border: 0 }}
-          loading="lazy"
-          allowFullScreen
-        />
-      </section>
-
-    </div>
+        </section>
+        {mapUrl ? (
+          <section className="map_area">
+            <iframe title="CTC Provincialate Location" src={mapUrl} width="100%" height="400" style={{ border: 0 }} loading="lazy" allowFullScreen />
+          </section>
+        ) : null}
+      </div>
     </InnerPageLayout>
   );
 }

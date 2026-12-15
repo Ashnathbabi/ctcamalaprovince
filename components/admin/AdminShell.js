@@ -13,6 +13,7 @@ const STORAGE_KEY = "admin-sidebar-collapsed";
 const sidebarListeners = new Set();
 let sidebarCollapsed = false;
 let sidebarLoaded = false;
+const siteName = siteConfig.name || "Website";
 
 function readSidebarCollapsed() {
   if (!sidebarLoaded) {
@@ -128,8 +129,8 @@ export function AdminShell({ user, children }) {
       />
       <aside className={styles.sidebar} aria-label="Admin">
         <Link className={styles.brand} href="/admin">
-          <span className={styles.mark}>{siteConfig.name.slice(0, 1).toUpperCase()}</span>
-          <span className={styles.brandText}>{siteConfig.name}</span>
+          <span className={styles.mark}>{siteName.slice(0, 1).toUpperCase()}</span>
+          <span className={styles.brandText}>{siteName}</span>
         </Link>
         <nav className={styles.nav} aria-label="Admin sections">
           {adminNavigation.map((item) => {

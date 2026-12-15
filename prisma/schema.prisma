@@ -7,9 +7,7 @@ datasource db {
   provider = "mysql"
 }
 
-// Auth.js models, plus fields this application needs for administrators.
-// Page, SiteSetting, and MediaAsset are reserved for later configuration phases
-// and are not queried by the application yet.
+// Auth.js models, plus the CMS tables that store public website content.
 
 model User {
   id            String    @id @default(cuid())
@@ -71,19 +69,272 @@ model SiteSetting {
 }
 
 model Page {
-  id        String   @id @default(cuid())
-  title     String
-  slug      String   @unique
-  status    String   @default("draft")
-  content   String   @default("") @db.Text
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  status      String        @default("draft")
+  content     String        @default("") @db.Text
+  subtitle    String        @default("") @db.VarChar(500)
+  bannerImage String        @default("") @db.VarChar(500)
+  publishedAt DateTime?
+  sections    PageSection[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model PageSection {
+  id              String        @id @default(cuid())
+  pageId          String
+  page            Page          @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  revision        String        @default("draft") @db.VarChar(20)
+  layout          String        @db.VarChar(40)
+  title           String        @default("") @db.VarChar(300)
+  subtitle        String        @default("") @db.VarChar(500)
+  body            String        @default("") @db.Text
+  backgroundColor String        @default("") @db.VarChar(32)
+  textColor       String        @default("") @db.VarChar(32)
+  imageUrl        String        @default("") @db.VarChar(500)
+  imageAlt        String        @default("") @db.VarChar(300)
+  linkUrl         String        @default("") @db.VarChar(500)
+  linkLabel       String        @default("") @db.VarChar(200)
+  align           String        @default("left") @db.VarChar(20)
+  sortOrder       Int           @default(0)
+  isEnabled       Boolean       @default(true)
+  items           SectionItem[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([pageId, revision, sortOrder])
+}
+
+model SectionItem {
+  id        String      @id @default(cuid())
+  sectionId String
+  section   PageSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  kind      String      @default("item") @db.VarChar(30)
+  title     String      @default("") @db.VarChar(300)
+  subtitle  String      @default("") @db.VarChar(500)
+  body      String      @default("") @db.Text
+  imageUrl  String      @default("") @db.VarChar(500)
+  imageAlt  String      @default("") @db.VarChar(300)
+  linkUrl   String      @default("") @db.VarChar(500)
+  linkLabel String      @default("") @db.VarChar(200)
+  value     String      @default("") @db.VarChar(120)
+  sortOrder Int         @default(0)
+  isEnabled Boolean     @default(true)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([sectionId, sortOrder])
 }
 
 model MediaAsset {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String   @default("") @db.VarChar(255)
+  url          String
+  mimeType     String
+  sizeBytes    Int      @default(0)
+  alt          String   @default("") @db.VarChar(300)
+  createdAt    DateTime @default(now())
+}
+
+model InstitutionCategory {
+  id           String        @id @default(cuid())
+  name         String        @db.VarChar(200)
+  slug         String        @unique @db.VarChar(120)
+  sortOrder    Int           @default(0)
+  isActive     Boolean       @default(true)
+  institutions Institution[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Institution {
+  id          String               @id @default(cuid())
+  categoryId  String
+  category    InstitutionCategory  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  name        String               @db.VarChar(300)
+  slug        String               @unique @db.VarChar(160)
+  description String               @default("") @db.Text
+  address     String               @default("") @db.Text
+  phone       String               @default("") @db.VarChar(80)
+  email       String               @default("") @db.VarChar(200)
+  websiteUrl  String               @default("") @db.VarChar(500)
+  imageUrl    String               @default("") @db.VarChar(500)
+  coverImage  String               @default("") @db.VarChar(500)
+  venue       String               @default("") @db.VarChar(300)
+  sortOrder   Int                  @default(0)
+  isActive    Boolean              @default(true)
+  images      InstitutionImage[]
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  @@index([categoryId, sortOrder])
+  @@index([isActive, sortOrder])
+}
+
+model InstitutionImage {
+  id            String      @id @default(cuid())
+  institutionId String
+  institution   Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  url           String      @db.VarChar(500)
+  alt           String      @default("") @db.VarChar(300)
+  caption       String      @default("") @db.VarChar(300)
+  sortOrder     Int         @default(0)
+  createdAt     DateTime    @default(now())
+
+  @@index([institutionId, sortOrder])
+}
+
+model Community {
+  id             String           @id @default(cuid())
+  name           String           @db.VarChar(300)
+  slug           String           @unique @db.VarChar(160)
+  description    String           @default("") @db.Text
+  address        String           @default("") @db.Text
+  phone          String           @default("") @db.VarChar(80)
+  email          String           @default("") @db.VarChar(200)
+  establishedOn  String           @default("") @db.VarChar(80)
+  imageUrl       String           @default("") @db.VarChar(500)
+  sortOrder      Int              @default(0)
+  isActive       Boolean          @default(true)
+  images         CommunityImage[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model CommunityImage {
+  id          String    @id @default(cuid())
+  communityId String
+  community   Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  url         String    @db.VarChar(500)
+  alt         String    @default("") @db.VarChar(300)
+  caption     String    @default("") @db.VarChar(300)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+
+  @@index([communityId, sortOrder])
+}
+
+model GalleryCategory {
+  id          String         @id @default(cuid())
+  name        String         @db.VarChar(200)
+  slug        String         @unique @db.VarChar(160)
+  description String         @default("") @db.Text
+  sortOrder   Int            @default(0)
+  isActive    Boolean        @default(true)
+  images      GalleryImage[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model GalleryImage {
+  id          String           @id @default(cuid())
+  categoryId  String?
+  category    GalleryCategory? @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  title       String           @default("") @db.VarChar(300)
+  description String           @default("") @db.Text
+  caption     String           @default("") @db.VarChar(300)
+  alt         String           @default("") @db.VarChar(300)
+  url         String           @db.VarChar(500)
+  sortOrder   Int              @default(0)
+  isEnabled   Boolean          @default(true)
+  showOnIndex Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([categoryId, sortOrder])
+  @@index([showOnIndex, isEnabled, sortOrder])
+}
+
+model ContactProfile {
+  id           String         @id @default("default")
+  pageTitle    String         @default("Contact US") @db.VarChar(200)
+  bannerImage  String         @default("") @db.VarChar(500)
+  addressLabel String         @default("Provincial House Address") @db.VarChar(200)
+  address      String         @default("") @db.Text
+  contactLabel String         @default("Contact Info") @db.VarChar(200)
+  hoursLabel   String         @default("Work Timer") @db.VarChar(200)
+  formHeading  String         @default("") @db.Text
+  mapEmbedUrl  String         @default("") @db.Text
+  phones       ContactPhone[]
+  emails       ContactEmail[]
+  hours        ContactHour[]
+  updatedAt    DateTime       @updatedAt
+}
+
+model ContactPhone {
+  id        String         @id @default(cuid())
+  profileId String
+  profile   ContactProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  label     String         @default("Mobile") @db.VarChar(80)
+  number    String         @db.VarChar(40)
+  sortOrder Int            @default(0)
+
+  @@index([profileId, sortOrder])
+}
+
+model ContactEmail {
+  id        String         @id @default(cuid())
+  profileId String
+  profile   ContactProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  label     String         @default("Mail") @db.VarChar(80)
+  address   String         @db.VarChar(200)
+  sortOrder Int            @default(0)
+
+  @@index([profileId, sortOrder])
+}
+
+model ContactHour {
+  id        String         @id @default(cuid())
+  profileId String
+  profile   ContactProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  label     String         @db.VarChar(120)
+  value     String         @db.VarChar(120)
+  sortOrder Int            @default(0)
+
+  @@index([profileId, sortOrder])
+}
+
+model ContactEnquiry {
   id        String   @id @default(cuid())
-  filename  String
-  url       String
-  mimeType  String
+  name      String   @db.VarChar(160)
+  email     String   @db.VarChar(200)
+  phone     String   @default("") @db.VarChar(40)
+  subject   String   @default("") @db.VarChar(200)
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
+}
+
+model FooterProfile {
+  id           Int          @id @default(1)
+  aboutTitle   String       @default("About Province") @db.VarChar(200)
+  aboutBody    String       @default("") @db.Text
+  copyright    String       @default("") @db.VarChar(300)
+  phone        String       @default("") @db.VarChar(120)
+  email        String       @default("") @db.VarChar(200)
+  address      String       @default("") @db.Text
+  facebookUrl  String       @default("") @db.VarChar(500)
+  twitterUrl   String       @default("") @db.VarChar(500)
+  youtubeUrl   String       @default("") @db.VarChar(500)
+  instagramUrl String       @default("") @db.VarChar(500)
+  links        FooterLink[]
+  updatedAt    DateTime     @updatedAt
+}
+
+model FooterLink {
+  id        String        @id @default(cuid())
+  footerId  Int
+  footer    FooterProfile @relation(fields: [footerId], references: [id], onDelete: Cascade)
+  label     String        @db.VarChar(120)
+  href      String        @db.VarChar(500)
+  sortOrder Int           @default(0)
+
+  @@index([footerId, sortOrder])
 }

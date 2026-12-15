@@ -1,12 +1,14 @@
-import { ModulePlaceholder } from "@/components/admin/ModulePlaceholder";
-import { adminNavigation } from "@/lib/config/navigation";
+import { PageHeader } from "@/components/admin/PageHeader";
 
-const moduleItem = adminNavigation.find((item) => item.href === "/admin/users");
-
-export const metadata = {
-  title: "User Management",
-};
+export const metadata = { title: "User Management" };
 
 export default function UserManagementPage() {
-  return <ModulePlaceholder title={moduleItem.label} description={moduleItem.description} />;
+  return (
+    <section>
+      <PageHeader
+        title="User Management"
+        description="Administrator access continues to use the existing login. Password changes are available in General Settings."
+      />
+    </section>
+  );
 }
